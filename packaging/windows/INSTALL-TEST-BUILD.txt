@@ -1,0 +1,15 @@
+PDF Studio Universal: installing the test build on your own PC
+
+This copy is signed with a throwaway test certificate so you can install it before
+the Store version exists. Do not upload this file to Partner Center. Upload the
+file from the PDFStudioUniversal-STORE-UPLOAD download instead.
+
+1. Double-click PDFStudioUniversal-test-certificate.cer
+   > Install Certificate > Local Machine > "Place all certificates in the following store"
+   > Browse > Trusted People > OK > Next > Finish.
+2. Double-click PDFStudioUniversal-TEST-signed.msix and click Install.
+3. Start PDF Studio Universal from the Start menu and test it.
+4. To remove it later: Settings > Apps > PDF Studio Universal > Uninstall.
+   You can also delete the test certificate in certlm.msc > Trusted People.
+
+Uninstall the test build before installing the Store version.

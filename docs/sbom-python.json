@@ -1,0 +1,29 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-10T00:00:00Z",
+    "component": {
+      "type": "application",
+      "name": "UniversalDocumentStudio",
+      "version": "3.1.1"
+    },
+    "note": "Source-declared dependency SBOM. Regenerate from the Windows release environment before distribution."
+  },
+  "components": [
+    {"type": "library", "name": "PySide6", "purl": "pkg:pypi/PySide6", "licenses": [{"expression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only OR Commercial"}], "scope": "required"},
+    {"type": "library", "name": "pypdfium2", "purl": "pkg:pypi/pypdfium2", "licenses": [{"expression": "Apache-2.0 OR BSD-3-Clause"}], "scope": "required", "note": "PDF rendering/text extraction (replaces PyMuPDF)."},
+    {"type": "library", "name": "pypdf", "purl": "pkg:pypi/pypdf", "licenses": [{"expression": "BSD-3-Clause"}], "scope": "required", "note": "PDF merge/split/encryption/metadata/bookmarks."},
+    {"type": "library", "name": "cryptography", "purl": "pkg:pypi/cryptography", "licenses": [{"expression": "Apache-2.0 OR BSD-3-Clause"}], "scope": "required", "note": "AES encryption support for pypdf."},
+    {"type": "library", "name": "opencv-python-headless", "purl": "pkg:pypi/opencv-python-headless", "licenses": [{"expression": "Apache-2.0"}], "scope": "required"},
+    {"type": "library", "name": "Pillow", "purl": "pkg:pypi/Pillow", "licenses": [{"expression": "HPND"}], "scope": "required"},
+    {"type": "library", "name": "numpy", "purl": "pkg:pypi/numpy", "licenses": [{"expression": "BSD-3-Clause"}], "scope": "required"},
+    {"type": "library", "name": "pytesseract", "purl": "pkg:pypi/pytesseract", "licenses": [{"expression": "Apache-2.0"}], "scope": "required"},
+    {"type": "library", "name": "python-docx", "purl": "pkg:pypi/python-docx", "licenses": [{"expression": "MIT"}], "scope": "required"},
+    {"type": "library", "name": "reportlab", "purl": "pkg:pypi/reportlab", "licenses": [{"expression": "BSD-3-Clause"}], "scope": "required"},
+    {"type": "library", "name": "tesseract-ocr", "licenses": [{"expression": "Apache-2.0"}], "scope": "optional", "note": "External system dependency, not bundled."},
+    {"type": "library", "name": "ocrmypdf", "purl": "pkg:pypi/ocrmypdf", "licenses": [{"expression": "MPL-2.0"}], "scope": "optional", "note": "External optional tool, not bundled."},
+    {"type": "library", "name": "LibreOffice", "licenses": [{"expression": "MPL-2.0 OR LGPL-3.0-or-later"}], "scope": "optional", "note": "External system dependency, not bundled."}
+  ]
+}
