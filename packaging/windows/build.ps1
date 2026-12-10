@@ -58,6 +58,12 @@ if ($LASTEXITCODE -ne 0) { throw "Tests failed. Aborting build." }
 
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller build failed." }
 
+# python-docx ships an unpacked copy of its Word template that contains a file named
+# [Content_Types].xml. That name is reserved inside MSIX packages and makes makeappx fail.
+# The app only uses templates\default.docx, so the unpacked folder is removed.
+$DocxUnpacked = "dist\UniversalDocumentStudio\_internal\docx\templates\default-docx-template"
+if (Test-Path $DocxUnpacked) { Remove-Item -Recurse -Force $DocxUnpacked }
+
 # Ship third-party license texts (LGPL for PySide6/Qt and the rest) inside the app folder
 & $Python scripts\collect_licenses.py "dist\UniversalDocumentStudio\licenses"
 if ($LASTEXITCODE -ne 0) { throw "License collection failed." }

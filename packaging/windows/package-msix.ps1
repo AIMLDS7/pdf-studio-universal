@@ -41,6 +41,10 @@ if (Test-Path "packaging\msix\Assets") {
     Copy-Item -Recurse -Force "packaging\msix\Assets\*" "$Stage\Assets\"
 }
 
+# Stop early on file names that MSIX reserves
+$Reserved = Get-ChildItem -Recurse -File $Stage | Where-Object { $_.Name -in @("[Content_Types].xml", "AppxBlockMap.xml", "AppxSignature.p7x") -and $_.DirectoryName -ne (Resolve-Path $Stage).Path }
+if ($Reserved) { throw "Reserved MSIX file names found in payload: $($Reserved.FullName -join ', ')" }
+
 # Make sure the output folder exists
 $OutDir = Split-Path -Parent $Output
 if ($OutDir -and -not (Test-Path $OutDir)) { New-Item -ItemType Directory -Force -Path $OutDir | Out-Null }
