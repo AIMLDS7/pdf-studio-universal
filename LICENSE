@@ -1,0 +1,20 @@
+Copyright (c) 2026 Universal Document Studio contributors.
+All rights reserved.
+
+This repository contains the Universal Document Studio application source code.
+
+DISTRIBUTION NOTICE (IMPORTANT):
+- This software includes/depends on third-party components under their own licenses.
+  See THIRD_PARTY_NOTICES.md and docs/licensing_audit.md.
+- The PyMuPDF (AGPL/commercial) dependency has been removed from the application
+  source and replaced with a permissive PDF stack (pypdfium2, pypdf, cryptography,
+  reportlab). Regenerate third-party notices from the exact release build before
+  distribution.
+- PySide6/Qt is used under LGPL/commercial licensing terms; comply with LGPL
+  obligations when distributing.
+
+No license to distribute third-party components is granted by this file except
+as permitted by their respective licenses.
+
+For commercial licensing of Universal Document Studio itself, contact the
+project owner.
